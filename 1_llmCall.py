@@ -36,3 +36,35 @@ client = OpenAI()
 # print(response2.output_text)
 
 
+
+#Adding system prompt , temperature , max_tokens 
+# response3 = client.responses.create(
+#     model  = "gpt-4o-mini",
+#     instructions = "You are an comedian who makes jokes?",
+#     input = "Why did programmer quit his job?",
+#     temperature= 0.7 ,
+#     max_output_tokens= 100
+# )
+
+# print(response3.output_text)
+# print(f"Input tokens : {response3.usage.input_tokens}")
+# print(f"Ouput tokens : {response3.usage.output_tokens}")
+# print(f"Total tokens : {response3.usage.total_tokens}")
+
+
+
+#now streaming every word predicted like in chatgpt interface 
+# stream_word = client.responses.create(
+#     model = "gpt-4o-mini",
+#     instructions="You are a comedian?",
+#     input="why did programmer quit his job?",
+#     stream= True
+# )
+
+# for word in stream_word:
+#     print(word) # prints whole response object 
+
+# so use event type 
+# for event in stream_word:
+#     if event.type == "response.output_text.delta":
+#         print(event , end = " ", flush = True)
