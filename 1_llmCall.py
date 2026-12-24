@@ -67,4 +67,4 @@ client = OpenAI()
 # so use event type 
 # for event in stream_word:
 #     if event.type == "response.output_text.delta":
-#         print(event , end = " ", flush = True)
+#         print(event.delta, end = "", flush = True)
